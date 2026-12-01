@@ -1,0 +1,41 @@
+pwd
+ls
+mkdir Lab6
+cd Lab6
+mkdir Dokumenty
+mkdir Kopie
+cd Dokumenty
+ni raport.txt
+ni dane.txt
+ni info.txt
+cp raport.txt ../Kopie
+mv info.txt ../Kopie/informacje.txt
+cd ../    //wracam do Lab6
+tree   //wyswietlam drzewko zeby zobaczyc jednoczesnie oba foldery i ich 
+zawartosc
+
+zadanie 2:
+
+ni info.txt
+Get-Date > info.txt
+cat info.txt
+mkdir Kopie
+cp info.txt /Kopie
+rm info.txt
+cd Kopie
+ls //jesli widnieje plik info.txt, to kopia istnieje 
+
+zadanie 3: 
+Get-Service > uslugi.txt
+gc uslugi.txt | sls "Running" | Out-File aktywne.txt
+gc uslugi.txt | sls "Stopped" | Out-File zatrzymane.txt
+date | Out-File aktywne.txt -Append
+date | Out-File zatrzymane.txt -Append
+date | Out-File uslugi.txt -Append
+mkdir RaportUslug
+cp uslugi.txt, aktywne.txt, zatrzymane.txt RaportUslug
+
+zadanie 4: 
+((gc archiwum.txt | ? { $_ -match "BACKUP;OK" } | sort { [int]($_ -split ";")[3] } | % { ($_ -split ";")[4] }) -join "") -replace '[^a-zA-Z0-9]'
+
+nazwa archiwum: KOPIA2026TXT

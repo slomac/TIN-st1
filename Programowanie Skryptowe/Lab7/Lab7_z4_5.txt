@@ -1,0 +1,39 @@
+Zadanie 4:
+1. Analiza kodu: 
+Dostep w oryginalnym kodzie uzyskaja user1 oraz user2
+pin usera3 nie jest wiekszy od 1000 BRAK DOSTEPU
+pin user4 nioe przecgodzi weryfikacji bo ma w sobie litere NIEPOPRAWNY PIN
+
+2. poprawa warunku 
+-or ($pin -eq 7777) <- trzeba usunac ten wyjatek z warunku if, aby tylko uzytkownicy z parzystym pinem otrzymali dostep
+Zadanie 5:
+rzeczywiste czasy odpowiedzi (po rozwiazaniu ukladu rownan): 
+A = 60 ms (40+20)
+B = 40 ms
+C = 30 ms (40-10)
+
+Ocena prawdziwosci raportu
+Sredni czas odpowiedzi 40ms -- FALSZ, 130/3 =~ 43.333... ms
+Wszystkie pomiary nie przekraczaja 50ms -- FALSZ, A wynosi 60ms
+Co najmniej jeden pomiar przekracza 50ms -- PRAWDA, pomiar A 
+
+Raport nie jest logicznie spojny, poniewaz 3 stwierdzenie zaprzecza twierdzeniu drugiemu i nie sa prawdziwe dla azdnych danych
+
+Kod do sprwdzenia poprawnosci:
+
+$A = 60
+$B = 40
+$C = 30
+$Suma = [double]($A+$B+$C)
+$Srednia = [double]($suma/3)
+$Czysrednia40 = $Srednia -eq 40
+$Czywszystkiemax50 = ($A -le 50) -and ($B -le 50) -and ($C -le 50)
+$czyPrzynajmniejJedenPowyzej50 = ($A -gt 50) -or ($B -gt 50) -or ($C -gt 50)
+$czySpojnyLogicznie = -not ($czyWszystkieMax50 -and $czyPrzynajmniejJedenPowyzej50)
+$czyRaportPoprawny = $czySrednia40 -and $czyWszystkieMax50 -and $czyPrzynajmniejJedenPowyzej50
+Write-Host "Wartości: A=$A ms, B=$B ms, C=$C ms"
+Write-Host "1. Średni czas wynosi 40 ms: $czySrednia40"
+Write-Host "2. Wszystkie pomiary <= 50 ms: $czyWszystkieMax50"
+Write-Host "3. Co najmniej jeden pomiar > 50 ms: $czyPrzynajmniejJedenPowyzej50"
+Write-Host "Czy raport jest logicznie spójny? $czySpojnyLogicznie"
+Write-Host "Czy cały raport jest poprawny? $czyRaportPoprawny"

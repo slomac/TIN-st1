@@ -1,0 +1,8 @@
+1. Analiza kodu: 
+Dostep w oryginalnym kodzie uzyskaja user1 oraz user2
+pin usera3 nie jest wiekszy od 1000 BRAK DOSTEPU
+pin user4 nioe przecgodzi weryfikacji bo ma w sobie litere NIEPOPRAWNY PIN
+
+2. poprawa warunku 
+-or ($pin -eq 7777) <- trzeba usunac ten wyjatek z warunku if, aby tylko uzytkownicy z parzystym pinem otrzymali dostep
+
