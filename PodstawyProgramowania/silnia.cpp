@@ -1,7 +1,7 @@
 #include <iostream>
 #include <cmath>
 using namespace std;
-
+//komentarz
 unsigned long long silniaIteracyjnie(unsigned int n) {
     unsigned long long wynik = 1;
     for (unsigned int i = 2; i <= n; ++i) {
