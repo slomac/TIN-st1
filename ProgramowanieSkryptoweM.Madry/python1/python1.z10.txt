@@ -1,0 +1,7 @@
+Program wypisze na ekranie słowo PYTHON wielkimi literami, każdą literę w nowej linii
+P
+Y
+T
+H
+O
+N
